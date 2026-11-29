@@ -87,3 +87,17 @@ df = df[df["quantity_sold"] != 9999]
 # an item was returned or refunded.
 
 print(df.shape)
+
+# --- Exercise 7 ---
+
+df.to_csv("data/clean_sales.csv", index=False)
+
+# Reload the saved file
+clean_df = pd.read_csv("data/clean_sales.csv")
+
+print(clean_df.info())
+
+# Reload again with the date column recognized
+clean_df = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
+
+print(clean_df.dtypes)
