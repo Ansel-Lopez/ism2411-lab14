@@ -1,3 +1,17 @@
+# Self-Assessment
+#
+# 1. I think deciding whether to drop data is the hardest
+#    because removing rows could mean losing important sales.
+#    I would want to know why the data is missing first.
+#
+# 2. I added comments explaining why I removed rows
+#    with missing order information, filled missing quantities,
+#    and kept negative revenue for refunds.
+#
+# 3. The most surprising thing was seeing a quantity
+#    of 9999. This seems like a data entry mistake
+#    instead of a real customer order.
+
 import pandas as pd
 
 # --- Exercise 1 ---
