@@ -26,3 +26,21 @@ print(df.isnull().sum())
 df.columns = df.columns.str.lower().str.replace(" ", "_")
 
 print(df.columns.tolist())
+
+# --- Exercise 3 ---
+
+print(df.shape)
+
+# Remove rows missing Order ID or Order Date
+# because these are needed to identify orders.
+df = df.dropna(subset=["order_id", "order_date"])
+
+# Fill missing quantities with the average
+# so we can keep these orders in the data.
+df["quantity_sold"] = df["quantity_sold"].fillna(df["quantity_sold"].mean())
+
+# Keep missing Customer IDs because the sales
+# still happened.
+
+print(df.shape)
+print(df.isnull().sum())
