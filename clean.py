@@ -20,3 +20,9 @@ print(df.isnull().sum())
 #
 # 4. Order ID is missing 31 values and Order Date
 # is missing 25, this could cause problems later.
+
+# --- Exercise 2 ---
+
+df.columns = df.columns.str.lower().str.replace(" ", "_")
+
+print(df.columns.tolist())
