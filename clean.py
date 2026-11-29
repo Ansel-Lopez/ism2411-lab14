@@ -74,3 +74,16 @@ print(df.duplicated().sum())
 df = df.drop_duplicates()
 
 print(df.shape)
+
+# --- Exercise 6 ---
+
+print(df.describe())
+
+# Check for the quantity of 9999.
+# This is not a real order, so remove these rows.
+df = df[df["quantity_sold"] != 9999]
+
+# Keep negative revenue because it can mean
+# an item was returned or refunded.
+
+print(df.shape)
