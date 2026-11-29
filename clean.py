@@ -44,3 +44,25 @@ df["quantity_sold"] = df["quantity_sold"].fillna(df["quantity_sold"].mean())
 
 print(df.shape)
 print(df.isnull().sum())
+
+# --- Exercise 4 ---
+
+# Change order_date into datetime
+df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce")
+
+print(df["order_date"].isnull().sum())
+
+# Remove dollar signs and commas from unit_price
+df["unit_price"] = df["unit_price"].str.replace("$", "", regex=False)
+df["unit_price"] = df["unit_price"].str.replace(",", "", regex=False)
+
+# Change unit_price into float
+df["unit_price"] = df["unit_price"].astype(float)
+
+# Change quantity_sold into integers
+df["quantity_sold"] = df["quantity_sold"].astype(int)
+
+# Calculate revenue
+df["revenue"] = (df["unit_price"] * df["quantity_sold"]).round(2)
+
+print(df.dtypes)
